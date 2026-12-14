@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đặt lịch sân thể thao</title>
+
+<link rel="stylesheet" href="css/chung.css">
+<link rel="stylesheet" href="css/taskbar.css">
+<link rel="stylesheet" href="css/trangchu.css">
+<link rel="stylesheet" href="css/bando.css">
+<link rel="stylesheet" href="css/khampha.css">
+<link rel="stylesheet" href="css/noibat.css">
+<link rel="stylesheet" href="css/taikhoan.css">
+<link rel="stylesheet" href="css/auth.css">
+<link rel="stylesheet" href="css/staff.css" />
+<link rel="stylesheet" href="css/admin.css" />
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.3.1/umd/react.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.3.1/umd/react-dom.production.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.9/babel.min.js"></script>
+<script src="js/api.js"></script>
+<!-- Component dùng chung (phải nằm trên cùng) -->
+<script type="text/babel" src="js/Icon.js"></script>
+<script type="text/babel" src="js/Taskbar.js"></script>
+<script type="text/babel" src="js/AuthChung.js"></script>
+
+<!-- Mỗi trang một file -->
+<script type="text/babel" src="js/pages-user/DatLichTrucQuan.js"></script>
+<script type="text/babel" src="js/pages-user/TrangChu.js"></script>
+<script type="text/babel" src="js/pages-user/BanDo.js"></script>
+<script type="text/babel" src="js/pages-user/ChiTietSuKien.js"></script>
+<script type="text/babel" src="js/pages-user/SuKien.js"></script>
+<script type="text/babel" src="js/pages-user/ChiTietTheHoiVien.js"></script>
+<script type="text/babel" src="js/pages-user/GoiHoiVienKhamPha.js"></script>
+<script type="text/babel" src="js/pages-user/KhoaHoc.js"></script>
+<script type="text/babel" src="js/pages-user/UuDai.js"></script>
+<script type="text/babel" src="js/pages-user/KhamPha.js"></script>
+<script type="text/babel" src="js/pages-user/NoiBat.js"></script>
+<script type="text/babel" src="js/pages-user/HoSoChiTiet.js"></script>
+<script type="text/babel" src="js/pages-user/HangThanhVien.js"></script>
+<script type="text/babel" src="js/pages-user/CaiDat.js"></script>
+<script type="text/babel" src="js/pages-user/TaiKhoan.js"></script>
+<script type="text/babel" src="js/pages-user/DangNhap.js"></script>
+<script type="text/babel" src="js/pages-user/DangKi.js"></script>
+
+<script type="text/babel" src="js/pages-staff/staffHelpers.js"></script>
+<script type="text/babel" src="js/pages-staff/ChinhSuaAnhModal.js"></script>
+<script type="text/babel" src="js/pages-staff/TabQuanLySan.js"></script>
+<script type="text/babel" src="js/pages-staff/TabLichDatSan.js"></script>
+<script type="text/babel" src="js/pages-staff/TabQuanLyNoiDung.js"></script>
+<script type="text/babel" src="js/pages-staff/StaffDashboard.js"></script>
+
+<script type="text/babel" src="js/pages-admin/AdminDashboard.js"></script>
+
+<!-- App.js phải nằm cuối cùng -->
+ <script src="js/tabSession.js"></script>
+<script type="text/babel" src="js/App.js"></script>
+</body>
+</html>

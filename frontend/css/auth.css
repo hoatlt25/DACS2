@@ -1,0 +1,42 @@
+/* ===== Nền xanh + tiêu đề ===== */
+.auth {
+  min-height: 100vh; padding: 14px 16px 40px;
+  background:
+    radial-gradient(ellipse at 15% 100%, #2f9a58 0, transparent 45%),
+    linear-gradient(180deg, #3a9a58, #1d7d44 60%, #1b7a42);
+}
+.auth-dau { position: relative; text-align: center; color: #fff; font-size: 24px; font-weight: 700; padding: 8px 0 18px; }
+.auth-quay-lai { position: absolute; left: 10px; top: 0; background: none; border: none; color: #fff; font-size: 42px; line-height: 1; }
+
+/* ===== Thẻ trắng ===== */
+.auth-the { background: #fff; width: 100%; max-width: 720px; margin: 0 auto; border-radius: 10px; padding: 26px; overflow: hidden; }
+
+/* Tab Số điện thoại / Email */
+.tabs { display: flex; margin: -26px -26px 26px; background: #eee; }
+.tab { flex: 1; padding: 24px 0; border: none; background: #eee; color: #666; font-size: 20px; font-weight: 700; }
+.tab.chon { background: #fff; color: #0b5d34; }
+
+/* ===== Ô nhập ===== */
+.o-nhap { margin-bottom: 24px; }
+.o-nhap label { display: block; font-size: 20px; font-weight: 700; color: #0b5d34; margin-bottom: 14px; }
+.o-nhap-khung { display: flex; align-items: center; height: 62px; padding: 0 14px; border: 1px solid #ccc; border-radius: 6px; }
+.o-nhap-khung:focus-within { border-color: #0b7a43; }
+.o-nhap-khung input { flex: 1; min-width: 0; height: 100%; border: none; outline: none; font-size: 18px; }
+.o-nhap-khung button { border: none; background: none; font-size: 22px; }
+.o-nhap-khung .xoa { width: 26px; height: 26px; border-radius: 50%; background: #0b6b3a; color: #fff; font-size: 13px; }
+.co { display: flex; align-items: center; gap: 8px; margin-right: 16px; color: #0b5d34; font-size: 16px; white-space: nowrap; }
+.co-do { width: 26px; height: 26px; border-radius: 50%; background: #da251d; color: #ffde00; display: grid; place-items: center; font-size: 14px; font-style: normal; }
+.loi { color: #d32f2f; font-size: 14px; margin: 6px 0 0; }
+
+/* ===== Nút và chữ dưới ===== */
+.nut-chinh { width: 100%; height: 62px; margin-top: 10px; border: none; border-radius: 6px; background: #006a3a; color: #fff; font-size: 18px; font-weight: 700; }
+.auth-chan { text-align: center; margin-top: 26px; font-size: 17px; color: #333; }
+.link { background: none; border: none; color: #0b5d34; font-weight: 700; font-size: inherit; font-family: inherit; }
+.link.gach { text-decoration: underline; }
+.ngoai-the { text-align: center; color: #fff; margin: 30px 0 18px; font-size: 18px; }
+.ngoai-the .link { color: #fff; }
+.btn-google {
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  width: 100%; max-width: 740px; height: 56px; margin: 0 auto;
+  background: #fff; border: none; border-radius: 6px; font-size: 20px; font-family: inherit;
+}

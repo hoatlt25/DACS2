@@ -1,0 +1,23 @@
+.noibat {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);   /* 2 khối trên 1 dòng, chia đều hết chiều ngang */
+  gap: 38px;                               /* khoảng cách giữa các khối */
+  padding: 40px 38px 130px;                /* trên, hai bên, dưới (chừa chỗ cho taskbar) */
+}
+.banner {
+  position: relative;
+  aspect-ratio: 2 / 1;                     /* hình chữ nhật ngang, rộng gấp đôi cao */
+  border-radius: 10px;
+  overflow: hidden;
+}
+.banner h2 { padding: 20px; font-size: 28px; }
+.banner button {
+  position: absolute; right: 20px; bottom: 20px;
+  background: #fcc419; border: none; color: #fff; font-weight: 700;
+  padding: 12px 22px; border-radius: 6px; font-size: 15px;
+}
+
+/* Điện thoại: mỗi dòng 1 khối */
+@media (max-width: 800px) {
+  .noibat { grid-template-columns: 1fr; gap: 20px; padding: 20px 16px 130px; }
+}

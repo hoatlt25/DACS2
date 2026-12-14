@@ -1,0 +1,474 @@
+/* ===== Phần đầu ===== */
+.trangchu-dau {
+  background: linear-gradient(120deg, #1a8f45, #2f9e5a 50%, #1f7a3a);
+  height: 135px; padding: 18px 20px;
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.trangchu-dau .avatar { width: 80px; height: 80px; background: #1f8a3f; border: 3px solid #d8f0e0; }
+.dau-giua { flex: 1; }
+.ngay { color: #fff; font-size: 18px; margin: 6px 0 10px; }
+.ten-nguoi { color: #f5d54a; font-size: 22px; font-weight: 700; }
+.nut-dau { display: flex; gap: 16px; }
+.nut-dau button { width: 180px; height: 34px; border-radius: 6px; font-weight: 700; font-size: 15px; }
+.btn-trang { background: #fff; border: none; color: var(--xanh-dam); }
+.btn-vien { background: transparent; border: 1.5px solid #cfe8c4; color: #fff; }
+.dau-phai { display: flex; gap: 28px; font-size: 26px; padding-top: 8px; }
+
+/* ===== Thanh tìm kiếm ===== */
+.thanh-tim {
+  background: #fff; border-radius: 10px; margin: -12px 10px 0; padding: 12px 20px;
+  display: flex; align-items: center; gap: 28px; position: relative;
+  box-shadow: 0 2px 6px rgba(0,0,0,.15);
+}
+.thanh-tim input { flex: 1; border: none; outline: none; font-size: 18px; padding: 8px 0; }
+.thanh-tim .muc { font-size: 18px; white-space: nowrap; }
+.pill {
+  background: #1d5a3a; color: #fff; font-weight: 700; font-size: 18px;
+  padding: 10px 24px; border-radius: 30px; white-space: nowrap;
+}
+
+/* ===== Lưới sân: 3 cột full chiều ngang ===== */
+.luoi {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* 3 = số sân trên 1 hàng */
+  gap: 14px; padding: 14px 10px;
+}
+.the-san {
+  background: #fff; border-radius: 6px; overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0,0,0,.2);
+  position: relative;        
+}
+
+/* Ảnh sân */
+.anh-san { height: 120px; position: relative; }
+.nhan { position: absolute; left: 8px; top: 8px; display: flex; font-size: 15px; }
+.nhan span { padding: 4px 10px; }
+.sao { background: #fff; color: #333; border-radius: 20px 0 0 20px; }
+.n1 { background: #2ecf6a; color: #fff; }
+.n2 { background: #f0a0e6; color: #fff; border-radius: 0 20px 20px 0; }
+.tim {
+  position: absolute; right: 12px; top: 8px; width: 44px; height: 44px;
+  border-radius: 50%; background: #fff; display: grid; place-items: center; font-size: 24px;
+}
+
+/* Thông tin sân */
+.thong-tin { padding: 14px 140px 14px 12px; display: flex; align-items: center; gap: 12px; }
+.logo-san { width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0; 
+  background: #e8f5e9;            /* nền nhạt, bạn đổi màu tùy ý */
+  display: grid; place-items: center;   /* căn icon vào giữa */
+  font-size: 26px;                /* cỡ icon emoji */
+  overflow: hidden;
+}
+.logo-san img { width: 100%; height: 100%; object-fit: cover; }
+
+.chu-san { flex: 1; min-width: 0; }
+.chu-san b { font-size: 19px; display: block; margin-bottom: 4px; } 
+.dia-chi { font-size: 15px; color: #333; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dia-chi em { color: #e8552b; font-style: normal; }
+.gio { font-size: 15px; color: #333;}
+.btn-dat {
+  position: absolute;          
+  right: 12px;               
+  bottom: 12px;            
+  background: var(--vang); border: none; color: #fff; font-weight: 700;
+  font-size: 16px; padding: 9px 13px; border-radius: 4px;
+}
+.btn-dat.het { background: #aaa; }
+
+/* ===== Khối cơ sở ===== */
+.co-so { padding: 16px 10px 0; }
+.co-so-tieu-de { display: flex; align-items: baseline; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; }
+.co-so-tieu-de h2 { font-size: 22px; color: var(--xanh-dam); }
+.co-so-tieu-de p { font-size: 15px; color: #555; }
+.co-so .luoi { padding: 0 0 8px; }   /* bỏ khoảng đệm thừa của lưới cũ */
+
+/* Nhãn "Đơn ngày" bo tròn bên trái vì không còn nhãn sao */
+.n1 { border-radius: 20px 0 0 20px; }
+
+/* ===== Màn hình nhỏ hơn thì giảm số cột ===== */
+@media (max-width: 1100px) {
+  .luoi { grid-template-columns: repeat(2, 1fr); }
+  .thanh-tim { gap: 14px; flex-wrap: wrap; }
+}
+@media (max-width: 700px) {
+  .luoi { grid-template-columns: 1fr; }
+  .nut-dau button { width: 100%; }
+  .dau-phai { display: none; }
+  .thanh-tim input { flex-basis: 100%; }
+}
+
+
+/* ===== TRANG ĐẶT LỊCH THEO SÂN - TRỰC QUAN ===== */
+.dl-tq-page {
+  position: fixed;
+  inset: 0;
+  background: #eaf7ee;
+  z-index: 1600;
+  overflow-y: auto;
+  padding-bottom: 95px;
+}
+
+.dl-tq-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: #066a30;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+}
+
+.dl-tq-topbar h3 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0.4px;
+}
+
+/* Khối xanh chọn ngày & chú thích */
+.dl-tq-green-panel {
+  background: #066a30;
+  color: #ffffff;
+  padding: 6px 16px 16px;
+}
+
+.dl-tq-month-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.dl-tq-arrows {
+  display: flex;
+  gap: 8px;
+}
+
+.dl-tq-arrows button {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.dl-date-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+
+.dl-date-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.dl-date-pill {
+  flex: 0 0 54px;
+  padding: 8px 4px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: pointer;
+}
+
+.dl-date-pill small {
+  font-size: 11px;
+}
+
+.dl-date-pill b {
+  font-size: 13px;
+}
+
+.dl-date-pill.active {
+  background: #ffffff;
+  color: #066a30;
+  border-color: #ffffff;
+}
+
+.dl-legend-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+  font-size: 12px;
+}
+
+.dl-legend-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.box-legend {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  display: inline-block;
+}
+
+.box-legend.white {
+  background: #ffffff;
+}
+
+.box-legend.green {
+  background: #22c55e;
+}
+
+.box-legend.red {
+  background: #ef4444;
+}
+
+.box-legend.gray {
+  background: #9ca3af;
+}
+
+.dl-price-link {
+  color: #fde047;
+  text-decoration: underline;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.dl-notice-bar {
+  background: #ffffff;
+  text-align: center;
+  font-size: 13px;
+  padding: 8px 12px;
+  color: #1f2937;
+  border-bottom: 1px solid #d1fae5;
+}
+
+/* Lưới chọn khung giờ từng sân */
+.dl-grid-wrapper {
+  overflow-x: auto;
+  background: #ffffff;
+}
+
+.dl-time-table {
+  border-collapse: collapse;
+  width: max-content;
+  min-width: 100%;
+}
+
+.dl-time-table th {
+  background: #cdeafe;
+  color: #0f172a;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 6px 4px;
+  border: 1px solid #bae6fd;
+  min-width: 44px;
+  text-align: left;
+}
+
+.dl-time-table td {
+  border: 1px solid #cbd5e1;
+  height: 44px;
+  min-width: 44px;
+  text-align: center;
+  font-weight: 800;
+  font-size: 15px;
+}
+
+.dl-time-table .sticky-col {
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  background: #dcfce7;
+  color: #14532d;
+  min-width: 74px;
+  padding: 0 10px;
+  font-size: 13px;
+}
+
+.dl-time-table .sticky-col.highlight-court {
+  background: #bbf7d0;
+  color: #065f46;
+}
+
+.dl-cell.available {
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.dl-cell.available:hover {
+  background: #dcfce7;
+}
+
+.dl-cell.available.selected {
+  background: #16a34a;
+  color: #ffffff;
+}
+
+.dl-cell.booked {
+  background: #b93838;
+  cursor: not-allowed;
+}
+
+.dl-cell.locked {
+  background: #a3a3a3;
+  cursor: not-allowed;
+}
+
+/* Thanh nút vàng cố định dưới đáy */
+.dl-bottom-bar {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 25;
+  background: #ffffff;
+  padding: 10px 16px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.dl-selected-summary {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13.5px;
+  color: #111827;
+  margin-bottom: 8px;
+}
+
+.btn-dl-yellow {
+  width: 100%;
+  padding: 13px;
+  border-radius: 10px;
+  border: none;
+  background: #eab308;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+}
+
+.btn-dl-yellow:hover:not(:disabled) {
+  background: #ca8a04;
+}
+
+.btn-dl-yellow:disabled {
+  background: #d1d5db;
+  cursor: not-allowed;
+}
+
+/* ===== BƯỚC 2: MÀN HÌNH XÁC NHẬN & THANH TOÁN NỀN XANH ĐẬM ===== */
+.dl-step2-wrap {
+  min-height: calc(100vh - 50px);
+  background: #066a30;
+  padding: 12px 16px 90px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.dl-dark-card {
+  background: #045426;
+  border-radius: 12px;
+  padding: 14px 16px;
+  color: #ffffff;
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.dl-card-title {
+  margin: 0 0 6px;
+  font-size: 14px;
+  color: #fde047;
+}
+
+.dl-dark-card p {
+  margin: 2px 0;
+}
+
+.dl-promo-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 16px;
+  cursor: pointer;
+}
+
+.dl-form-group label {
+  display: block;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  letter-spacing: 0.3px;
+}
+
+.dl-white-input {
+  background: #ffffff;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  height: 44px;
+}
+
+.dl-phone-prefix {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #374151;
+  padding-right: 10px;
+  margin-right: 10px;
+  border-right: 1px solid #e5e7eb;
+  white-space: nowrap;
+}
+
+.dl-white-input input {
+  border: none;
+  outline: none;
+  width: 100%;
+  font-size: 14px;
+  color: #111827;
+}
+
+.dl-white-input button {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: #1f2937;
+  color: #ffffff;
+  font-size: 11px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.dl-upload-box {
+  border: 1.5px dashed rgba(255, 255, 255, 0.55);
+  border-radius: 12px;
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  color: #ffffff;
+  cursor: pointer;
+  text-align: center;
+}
+
+.dl-upload-box b {
+  font-size: 14px;
+}
+
+.dl-upload-box small {
+  font-size: 12px;
+  color: #d1fae5;
+}

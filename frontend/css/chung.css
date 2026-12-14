@@ -1,0 +1,17 @@
+/* Màu sắc và style dùng chung cho cả web */
+:root {
+  --xanh-dam: #1f7a00;
+  --xanh: #5ba542;
+  --xanh-nhat: #d8f0e0;
+  --vang: #f0c04a;
+  --nen: #e6e6e6;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Inter", Arial, sans-serif; background: var(--nen); color: #111; min-height: 100vh; }
+button { font-family: inherit; cursor: pointer; }
+
+/* Mỗi trang chừa chỗ phía dưới cho taskbar */
+.trang { min-height: 100vh; padding-bottom: 110px; }
+
+.avatar { width: 70px; height: 70px; border-radius: 50%; background: #fff; flex-shrink: 0; }
+.avatar.nho { width: 50px; height: 50px; background: #d9d9d9; }

@@ -1,0 +1,424 @@
+/* ===== GIAO DIỆN CỔNG QUẢN LÝ CHỦ SÂN / NHÂN VIÊN (STAFF) ===== */
+.staff-page {
+  min-height: 100vh;
+  background: #f1f5f3;
+  padding-bottom: 50px;
+  font-family: inherit;
+}
+
+/* Header xanh đậm trên cùng */
+.staff-header {
+  background: linear-gradient(135deg, #064e3b 0%, #0b7a38 100%);
+  color: #ffffff;
+  padding: 20px 24px;
+  box-shadow: 0 4px 12px rgba(6, 78, 59, 0.18);
+}
+
+.staff-header-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.staff-role-badge {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.18);
+  padding: 4px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.4px;
+}
+
+.staff-branch-title {
+  margin: 6px 0 3px;
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.staff-header-sub {
+  display: block;
+  font-size: 13px;
+  opacity: 0.92;
+  line-height: 1.5;
+}
+
+.btn-staff-logout {
+  background: #dc2626;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.btn-staff-logout:hover {
+  background: #b91c1c;
+}
+
+/* Khung nội dung căn giữa */
+.staff-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+/* 4 Thẻ thống kê nhanh */
+.staff-stats-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.staff-stat-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 15px 18px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid #0b7a38;
+}
+
+.staff-stat-card.green { border-left-color: #16a34a; }
+.staff-stat-card.yellow { border-left-color: #eab308; }
+.staff-stat-card.blue { border-left-color: #2563eb; }
+
+.staff-stat-card small {
+  color: #6b7280;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.staff-stat-card h3 {
+  margin: 5px 0 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: #111827;
+}
+
+.staff-stat-card.green h3 { color: #16a34a; }
+.staff-stat-card.yellow h3 { color: #ca8a04; }
+.staff-stat-card.blue h3 { color: #2563eb; }
+
+/* Thanh chuyển Tab */
+.staff-tabs {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.staff-tab-btn {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  background: #ffffff;
+  color: #1f2937;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: 0.15s;
+}
+
+.staff-tab-btn:hover {
+  border-color: #bfe3c8;
+  background: #f3faf5;
+}
+
+.staff-tab-btn.active {
+  background: #0b7a38;
+  color: #ffffff;
+}
+
+/* Card trắng chung */
+.staff-card {
+  background: #ffffff;
+  border-radius: 14px;
+  padding: 20px;
+  margin-top: 16px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.staff-card-title {
+  margin: 0 0 14px;
+  color: #0b7a38;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* Form thêm sân mới */
+.staff-form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+}
+
+.staff-field label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #374151;
+  margin-bottom: 5px;
+}
+
+.staff-input,
+.staff-select {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  font-size: 13.5px;
+  box-sizing: border-box;
+  outline: none;
+  background: #ffffff;
+}
+
+.staff-input:focus,
+.staff-select:focus {
+  border-color: #0b7a38;
+  box-shadow: 0 0 0 3px rgba(11, 122, 56, 0.12);
+}
+
+.staff-preview-box {
+  grid-column: 1 / -1;
+}
+
+.staff-preview-box img {
+  height: 125px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid #d1d5db;
+  margin-top: 4px;
+}
+
+.staff-form-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-staff-primary {
+  background: #0b7a38;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 22px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.15s;
+}
+
+.btn-staff-primary:hover:not(:disabled) {
+  background: #085c29;
+}
+
+.btn-staff-primary:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+/* Lưới danh sách sân của cơ sở */
+.staff-courts-grid {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+
+.staff-court-card {
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s;
+}
+
+.staff-court-card:hover {
+  transform: translateY(-2px);
+}
+
+.staff-court-banner {
+  height: 140px;
+  background: linear-gradient(135deg, #0b6e31, #22c55e);
+  background-size: cover;
+  background-position: center;
+  padding: 10px 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.staff-court-type {
+  background: rgba(255, 255, 255, 0.95);
+  color: #111827;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.staff-court-status {
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 12px;
+}
+
+.staff-court-status.active { background: #16a34a; }
+.staff-court-status.maintenance { background: #dc2626; }
+
+.staff-court-body {
+  padding: 14px 16px;
+}
+
+.staff-court-body h4 {
+  margin: 0 0 12px;
+  font-size: 16px;
+  color: #111827;
+}
+
+.staff-court-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-court-toggle {
+  flex: 1;
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  color: #1f2937;
+  font-weight: 600;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.btn-court-toggle:hover {
+  background: #f3f4f6;
+}
+
+.btn-court-delete {
+  padding: 8px 14px;
+  border-radius: 8px;
+  border: none;
+  background: #fee2e2;
+  color: #dc2626;
+  font-weight: 700;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.btn-court-delete:hover {
+  background: #fecaca;
+}
+
+/* Tab Quản lý đơn đặt sân */
+.staff-booking-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.staff-filter-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.btn-staff-outline {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.staff-walkin-form {
+  background: #f3faf5;
+  border: 1px solid #bfe3c8;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 16px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 10px;
+}
+
+.staff-table-wrap {
+  overflow-x: auto;
+}
+
+.staff-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.staff-table th {
+  background: #f3faf5;
+  color: #14532d;
+  text-align: left;
+  padding: 11px 10px;
+  border-bottom: 2px solid #d1e7d7;
+  white-space: nowrap;
+}
+
+.staff-table td {
+  padding: 11px 10px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: middle;
+}
+
+.staff-table tr:hover td {
+  background: #fafdfb;
+}
+
+.badge-booking {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge-booking.confirmed { background: #fef9c3; color: #a16207; }
+.badge-booking.checked_in { background: #dbeafe; color: #1d4ed8; }
+.badge-booking.completed { background: #dcfce7; color: #15803d; }
+.badge-booking.cancelled { background: #fee2e2; color: #dc2626; }
+
+.staff-row-actions {
+  display: flex;
+  gap: 6px;
+}
+
+.btn-action-sm {
+  border: none;
+  border-radius: 6px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.btn-action-sm.checkin { background: #2563eb; color: #ffffff; }
+.btn-action-sm.complete { background: #0b7a38; color: #ffffff; }
+.btn-action-sm.cancel { background: #fee2e2; color: #dc2626; }

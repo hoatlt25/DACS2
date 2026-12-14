@@ -1,0 +1,496 @@
+/* =========================================================
+   SMASHZONE ADMIN DASHBOARD — COMPLETE STYLESHEET
+   ========================================================= */
+
+.admin-page {
+  min-height: 100vh;
+  background: #f1f5f9;
+  display: flex;
+  flex-direction: column;
+  color: #111827;
+  font-family: inherit;
+}
+
+/* Thông báo nổi góc trên bên phải */
+.admin-toast {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  max-width: 380px;
+  width: calc(100% - 32px);
+  padding: 12px 16px;
+  border-radius: 12px;
+  z-index: 9999;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.admin-toast.thanhcong {
+  background: #f0fdf4;
+  border: 1px solid #86efac;
+  color: #15803d;
+}
+
+.admin-toast.loi {
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+}
+
+/* Header */
+.admin-header {
+  background: linear-gradient(90deg, #065f46 0%, #0b7a38 100%);
+  color: #fff;
+  padding: 14px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.admin-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.admin-brand-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+
+.admin-brand h2 {
+  margin: 0;
+  font-size: 18px;
+  letter-spacing: 0.3px;
+}
+
+.admin-brand small {
+  opacity: 0.9;
+  font-size: 12.5px;
+}
+
+.admin-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.admin-greeting {
+  font-size: 13.5px;
+}
+
+/* Thanh Tab điều hướng */
+.admin-nav {
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 10px 24px;
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.admin-tab-btn {
+  padding: 9px 16px;
+  border-radius: 10px;
+  border: none;
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+  white-space: nowrap;
+  background: #f3f4f6;
+  color: #374151;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-tab-btn:hover {
+  background: #e5e7eb;
+}
+
+.admin-tab-btn.active {
+  background: #0b7a38;
+  color: #fff;
+}
+
+/* Nội dung chính */
+.admin-main {
+  padding: 20px 24px;
+  max-width: 1280px;
+  width: 100%;
+  margin: 0 auto;
+  box-sizing: border-box;
+  flex: 1;
+}
+
+.admin-loading {
+  text-align: center;
+  padding: 48px;
+  color: #4b5563;
+  font-size: 14px;
+}
+
+/* Card & Grids */
+.admin-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 18px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e5e7eb;
+  box-sizing: border-box;
+}
+
+.admin-card h3 {
+  margin-top: 0;
+  margin-bottom: 14px;
+  font-size: 16px;
+}
+
+.admin-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.admin-card-head h3 {
+  margin: 0;
+}
+
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.admin-stat-label {
+  color: #6b7280;
+  font-size: 13px;
+  display: block;
+}
+
+.admin-stat-value {
+  margin: 8px 0 0;
+  font-size: 22px;
+}
+
+.admin-stat-value.green {
+  color: #0b7a38;
+}
+
+.admin-stat-value.blue {
+  color: #1d4ed8;
+}
+
+.admin-stat-value.dark {
+  color: #111827;
+}
+
+.admin-stat-value.purple {
+  color: #7c3aed;
+}
+
+.admin-stat-sub {
+  font-size: 13px;
+  color: #d97706;
+  font-weight: 600;
+}
+
+.admin-split-grid {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 18px;
+  align-items: start;
+}
+
+.admin-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: start;
+}
+
+@media (max-width: 900px) {
+  .admin-split-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .admin-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Form controls */
+.admin-field {
+  margin-bottom: 10px;
+  min-width: 0;
+}
+
+.admin-field.last {
+  margin-bottom: 14px;
+}
+
+.admin-field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 4px;
+  color: #374151;
+}
+
+.admin-input {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid #d1d5db;
+  font-size: 13.5px;
+  box-sizing: border-box;
+  background: #fff;
+  color: #111827;
+  font-family: inherit;
+}
+
+.admin-input:focus {
+  outline: none;
+  border-color: #0b7a38;
+}
+
+.admin-filter-select {
+  width: 220px;
+  max-width: 100%;
+}
+
+.admin-search-input {
+  width: 250px;
+  max-width: 100%;
+}
+
+/* Buttons */
+.admin-btn {
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.admin-btn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.admin-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.admin-btn-primary {
+  background: #0b7a38;
+  color: #fff;
+}
+
+.admin-btn-blue {
+  background: #2563eb;
+  color: #fff;
+}
+
+.admin-btn-warning {
+  background: #d97706;
+  color: #fff;
+}
+
+.admin-btn-danger {
+  background: #dc2626;
+  color: #fff;
+}
+
+.admin-btn-ghost {
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+}
+
+.admin-btn-white {
+  background: #fff;
+  color: #0b7a38;
+}
+
+.admin-btn-full {
+  width: 100%;
+}
+
+/* Table */
+.admin-table-wrap {
+  overflow-x: auto;
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.admin-table thead tr {
+  background: #f8fafc;
+  text-align: left;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: 10px;
+  vertical-align: middle;
+}
+
+.admin-table tbody tr {
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.admin-table tbody tr:hover {
+  background: #f9fafb;
+}
+
+.admin-muted {
+  color: #6b7280;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.admin-time-text {
+  color: #0b7a38;
+  font-weight: 600;
+  font-size: 12px;
+}
+
+.admin-actions-cell {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+/* Badges */
+.admin-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.admin-badge.paid,
+.admin-badge.ready {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.admin-badge.unpaid {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.admin-badge.maint {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+/* Lưới danh sách bài đã đăng (Khuyến mãi / Sự kiện / Khóa học / Hội viên) */
+.admin-promo-list,
+.staff-courts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 14px;
+  align-items: start;
+  width: 100%;
+}
+
+.admin-promo-card,
+.staff-court-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  min-width: 0;
+  height: auto;
+}
+
+.admin-promo-thumb,
+.staff-court-banner {
+  width: 100%;
+  height: 130px;
+  object-fit: cover;
+  background-size: cover;
+  background-position: center;
+  background-color: #f3f4f6;
+  display: block;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.admin-promo-body,
+.staff-court-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.admin-promo-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: 2px;
+}
+
+.admin-promo-title,
+.staff-court-body h4 {
+  margin: 0;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.admin-promo-sub {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #0b7a38;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+.admin-promo-desc {
+  margin: 2px 0 0;
+  font-size: 12.5px;
+  color: #4b5563;
+  line-height: 1.4;
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.admin-promo-foot {
+  padding: 9px 12px;
+  border-top: 1px solid #f1f5f9;
+  background: #fafafa;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: auto;
+}
